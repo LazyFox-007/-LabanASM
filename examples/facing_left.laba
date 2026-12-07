@@ -1,0 +1,12 @@
+# The same body-frame direction F.mid resolves to room-left when the body
+# faces L.  No default front is assumed.
+
+init:
+    set support.L, P.mid
+    set support.R, P.mid
+    set arm.L, P.low
+    set arm.R, P.low
+    set facing, L
+
+@0:
+    move arm.L, F.mid, 2

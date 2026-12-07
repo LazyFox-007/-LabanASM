@@ -1,0 +1,3 @@
+OK (MAY_VALID): examples/may_valid.laba: 1 actions, 2 warning(s)
+warning[W_HOLD_ANY] examples/may_valid.laba:12:5-22: HOLD support.L retains ANY (a performer choice), not a concrete value
+warning[W_MAY_VALID] examples/may_valid.laba:12:5-22: a01 is MAY-valid: support.L is ANY and the ANY domain includes NONE, which cannot be held

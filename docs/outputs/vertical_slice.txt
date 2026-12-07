@@ -1,0 +1,72 @@
+LabanASM symbolic execution
+source: examples/vertical_slice.laba
+semantic profile: LAB-GUEST-2005+ICKL / LabanASM 0.1.1 subset
+status: OK (MUST_VALID)
+duration: 4 ticks
+
+Initial state @0
+  arm.L = P.low [body=(0,0,-1) room=(0,0,-1)]
+  arm.R = P.low [body=(0,0,-1) room=(0,0,-1)]
+  support.L = P.mid (contact)
+  support.R = P.mid (contact)
+  body: airborne=False level=mid
+  centre of gravity: height=UNSPECIFIED horizontal=UNSPECIFIED
+  support set: support.L, support.R
+  facing = F
+
+Semantic state timeline
+[0, 2)
+  actions: a01 MOVE support.L -> P.low [0,2); a02 MOVE support.R -> P.low [0,2); a03 MOVE arm.L -> F.mid [0,2); a04 MOVE arm.R -> F.mid [0,2)
+  arm.L = P.low [body=(0,0,-1) room=(0,0,-1)]
+  arm.R = P.low [body=(0,0,-1) room=(0,0,-1)]
+  support.L = P.mid (contact)
+  support.R = P.mid (contact)
+  body: airborne=False level=TRANSITION
+  centre of gravity: height=UNSPECIFIED horizontal=UNSPECIFIED
+  support set: support.L, support.R
+  path constraints: arm.L=UNSPECIFIED, arm.R=UNSPECIFIED
+  facing = F
+  transition: support.L P.mid -> P.low (path=NOT_APPLICABLE)
+  transition: support.R P.mid -> P.low (path=NOT_APPLICABLE)
+  transition: arm.L P.low -> F.mid (path=UNSPECIFIED)
+  transition: arm.R P.low -> F.mid (path=UNSPECIFIED)
+
+[2, 3)
+  actions: a05 AIR [2,3)
+  arm.L = F.mid [body=(0,1,0) room=(0,1,0)]
+  arm.R = F.mid [body=(0,1,0) room=(0,1,0)]
+  support.L = NONE (no support)
+  support.R = NONE (no support)
+  body: airborne=True level=UNSPECIFIED
+  centre of gravity: height=UNSPECIFIED horizontal=UNSPECIFIED
+  support set: none (no contact)
+  facing = F
+  transition: both supports released (airborne)
+
+[3, 4)
+  actions: a06 LAND support.L,support.R -> P.low [3,4)
+  arm.L = F.mid [body=(0,1,0) room=(0,1,0)]
+  arm.R = F.mid [body=(0,1,0) room=(0,1,0)]
+  support.L = NONE (no support)
+  support.R = NONE (no support)
+  body: airborne=True level=UNSPECIFIED
+  centre of gravity: height=UNSPECIFIED horizontal=UNSPECIFIED
+  support set: none (no contact)
+  facing = F
+  transition: support.L, support.R establish P.low at t=4
+
+Final state @4
+  arm.L = F.mid [body=(0,1,0) room=(0,1,0)]
+  arm.R = F.mid [body=(0,1,0) room=(0,1,0)]
+  support.L = P.low (contact)
+  support.R = P.low (contact)
+  body: airborne=False level=low
+  centre of gravity: height=UNSPECIFIED horizontal=UNSPECIFIED
+  support set: support.L, support.R
+  facing = F
+  unconstrained child segments: forearm.L, hand.L, forearm.R, hand.R (UNSPECIFIED)
+  path: UNSPECIFIED for every move; no straight or curved trajectory is inferred
+  dynamics: UNSPECIFIED
+  contacts/relations: UNSPECIFIED
+
+Diagnostics: none

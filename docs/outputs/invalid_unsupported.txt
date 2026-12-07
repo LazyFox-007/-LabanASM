@@ -1,0 +1,3 @@
+error[E_UNSUPPORTED_SEMANTICS] examples/invalid_unsupported.laba:13:5-14: LabanASM 0.1.1 does not implement body rotation / facing change (statement 'turn')
+  note: this construct is recognized as Laban semantics but has no executable rule in the current slice
+  help: remove the construct or keep it outside the executable score; it is never silently ignored

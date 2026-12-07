@@ -1,0 +1,12 @@
+# Review regression: support.L is ANY, whose finite domain includes NONE.
+# HOLD is therefore only MAY-valid, not unconditionally OK.
+
+init:
+    set support.L, ANY
+    set support.R, P.mid
+    set arm.L, P.low
+    set arm.R, P.low
+    set facing, F
+
+@0:
+    hold support.L, 1

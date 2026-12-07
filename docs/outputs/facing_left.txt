@@ -1,0 +1,45 @@
+LabanASM symbolic execution
+source: examples/facing_left.laba
+semantic profile: LAB-GUEST-2005+ICKL / LabanASM 0.1.1 subset
+status: OK (MUST_VALID)
+duration: 2 ticks
+
+Initial state @0
+  arm.L = P.low [body=(0,0,-1) room=(0,0,-1)]
+  arm.R = P.low [body=(0,0,-1) room=(0,0,-1)]
+  support.L = P.mid (contact)
+  support.R = P.mid (contact)
+  body: airborne=False level=mid
+  centre of gravity: height=UNSPECIFIED horizontal=UNSPECIFIED
+  support set: support.L, support.R
+  facing = L
+
+Semantic state timeline
+[0, 2)
+  actions: a01 MOVE arm.L -> F.mid [0,2)
+  arm.L = P.low [body=(0,0,-1) room=(0,0,-1)]
+  arm.R = P.low [body=(0,0,-1) room=(0,0,-1)]
+  support.L = P.mid (contact)
+  support.R = P.mid (contact)
+  body: airborne=False level=mid
+  centre of gravity: height=UNSPECIFIED horizontal=UNSPECIFIED
+  support set: support.L, support.R
+  path constraints: arm.L=UNSPECIFIED
+  facing = L
+  transition: arm.L P.low -> F.mid (path=UNSPECIFIED)
+
+Final state @2
+  arm.L = F.mid [body=(0,1,0) room=(-1,0,0)]
+  arm.R = P.low [body=(0,0,-1) room=(0,0,-1)]
+  support.L = P.mid (contact)
+  support.R = P.mid (contact)
+  body: airborne=False level=mid
+  centre of gravity: height=UNSPECIFIED horizontal=UNSPECIFIED
+  support set: support.L, support.R
+  facing = L
+  unconstrained child segments: forearm.L, hand.L, forearm.R, hand.R (UNSPECIFIED)
+  path: UNSPECIFIED for every move; no straight or curved trajectory is inferred
+  dynamics: UNSPECIFIED
+  contacts/relations: UNSPECIFIED
+
+Diagnostics: none

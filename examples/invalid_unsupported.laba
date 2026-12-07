@@ -1,0 +1,13 @@
+# Unsupported Laban semantics must be reported, never silently dropped.
+# The parser recognizes this as a turn and the checker raises
+# E_UNSUPPORTED_SEMANTICS.
+
+init:
+    set support.L, P.mid
+    set support.R, P.mid
+    set arm.L, P.low
+    set arm.R, P.low
+    set facing, F
+
+@0:
+    turn L, 2

@@ -1,0 +1,3 @@
+error[E_PART_OVERLAP] examples/invalid_overlap.laba:15:5-25: arm.L has overlapping actions: [0, 2) and [1, 2)
+  related: examples/invalid_overlap.laba:12:5-25: previous action a01 starts here
+  help: a body part can only execute one transition at a time; use a later time label or shorten the first action

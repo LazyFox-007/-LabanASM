@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://labanasm.local/schema/execution-0.1.json",
+  "title": "LabanASM ExecutionTrace 0.1",
+  "type": "object",
+  "required": [
+    "status",
+    "guarantee",
+    "static_blocked",
+    "program_duration",
+    "final_time",
+    "error_time",
+    "initial_state",
+    "timeline",
+    "final_state",
+    "partial_state",
+    "action_states",
+    "events",
+    "diagnostics"
+  ],
+  "properties": {
+    "status": {"enum": ["ok", "invalid"]},
+    "guarantee": {"enum": ["MUST_VALID", "MAY_VALID", "INDETERMINATE", "INVALID"]},
+    "static_blocked": {"type": "boolean"},
+    "program_duration": {"type": "string"},
+    "final_time": {"type": "string"},
+    "error_time": {"type": ["string", "null"]},
+    "initial_state": {"type": "object"},
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "active", "transitions", "state", "notes"]
+      }
+    },
+    "final_state": {"type": "object"},
+    "partial_state": {"type": ["object", "null"]},
+    "action_states": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "validity", "failure_code"],
+        "properties": {
+          "status": {
+            "enum": ["scheduled", "active", "completed", "failed", "rolled_back"]
+          },
+          "validity": {"enum": ["MUST", "MAY", "INDETERMINATE"]},
+          "failure_code": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "events": {"type": "array"},
+    "diagnostics": {"type": "array"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,7 @@
+OK (INDETERMINATE): examples/epistemic.laba: 3 actions, 4 warning(s)
+warning[W_INITIAL_UNKNOWN] examples/epistemic.laba:1:1: initial state is UNKNOWN for: arm.R
+  note: no neutral standing pose, zero angle or default direction is assumed
+warning[W_HOLD_ANY] examples/epistemic.laba:16:5-18: HOLD arm.L retains ANY (a performer choice), not a concrete value
+warning[W_INDETERMINATE] examples/epistemic.laba:19:5-36: a03 is INDETERMINATE-valid: arm.R is UNKNOWN; continuity cannot be verified
+warning[W_FROM_UNKNOWN] examples/epistemic.laba:19:5-36: arm.R is UNKNOWN; cannot verify declared from-value F.low
+  note: the transition is accepted, but continuity is unverified

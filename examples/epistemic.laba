@@ -1,0 +1,19 @@
+# Epistemic distinctions in one executable but INDETERMINATE score.
+#   arm.L  = ANY       performer may choose a starting position
+#   arm.R  = UNKNOWN   not established in init: (information absent)
+#   support.R = NONE   explicit absence of support, not "unknown"
+#   HOLD support.L     retain the known P.mid contact
+#   path/dynamics/child segments stay UNSPECIFIED
+
+init:
+    set support.L, P.mid
+    set support.R, NONE
+    set arm.L, ANY
+    set facing, F
+
+@0:
+    hold support.L, 1
+    hold arm.L, 1
+
+@1:
+    move arm.R, F.mid, 1 from F.low

@@ -1,0 +1,15 @@
+# Negative example: arm.L is already moving in [0,2), so the move at @1
+# conflicts with it.  The checker reports E_PART_OVERLAP and does not execute.
+
+init:
+    set support.L, P.mid
+    set support.R, P.mid
+    set arm.L, P.low
+    set arm.R, P.low
+    set facing, F
+
+@0:
+    move arm.L, F.mid, 2
+
+@1:
+    move arm.L, B.mid, 1

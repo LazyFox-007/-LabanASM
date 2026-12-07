@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://labanasm.local/schema/motionir-0.1.json",
+  "title": "LabanASM MotionIR 0.1",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "semantic_profile",
+    "source",
+    "units",
+    "status",
+    "program_duration",
+    "init",
+    "actions",
+    "coverage",
+    "diagnostics"
+  ],
+  "properties": {
+    "format": {"const": "labanasm.motionir/0.1"},
+    "version": {"type": "string"},
+    "semantic_profile": {
+      "type": "object",
+      "required": ["id", "baseline", "formalization"]
+    },
+    "source": {
+      "type": "object",
+      "required": ["name", "sha256", "line_count"]
+    },
+    "units": {"type": "object"},
+    "status": {"enum": ["valid", "invalid"]},
+    "program_duration": {"type": "string", "pattern": "^[0-9]+(/[0-9]+)?$"},
+    "init": {
+      "type": "object",
+      "required": ["facing", "values", "assignments"]
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "op",
+          "target",
+          "supports",
+          "start",
+          "end",
+          "duration",
+          "destination",
+          "from",
+          "preconditions",
+          "constraints",
+          "source",
+          "raw"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "op": {"enum": ["MOVE", "HOLD", "AIR", "LAND", "RELEASE"]},
+          "target": {"type": ["string", "null"]},
+          "supports": {"type": "array", "items": {"type": "string"}},
+          "start": {"type": "string"},
+          "end": {"type": "string"},
+          "duration": {"type": "string"},
+          "destination": {"type": ["object", "null"]},
+          "from": {"type": ["object", "null"]},
+          "preconditions": {"type": "array"},
+          "constraints": {
+            "type": "object",
+            "required": ["path", "dynamics", "child_segments"]
+          },
+          "source": {
+            "type": "object",
+            "required": ["line", "column", "end_line", "end_column"]
+          },
+          "raw": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "coverage": {"type": "object"},
+    "diagnostics": {"type": "array"}
+  },
+  "additionalProperties": false
+}
