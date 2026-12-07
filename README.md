@@ -337,3 +337,11 @@ LabanLang/
 7. 覆盖表是否遗漏关键 Laban 类别。
 
 本轮到此停止；审查通过后再进入下一批语义。
+
+---
+
+## 10. License
+
+MIT License. See [LICENSE](LICENSE).
+
+Copyright (c) 2026 LazyFox-007.
